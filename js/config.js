@@ -37,7 +37,6 @@ const CONFIG = {
         { nome: 'Giovanna',       time: 'Export Inventory Control', grupo: 'verde' },
         { nome: 'Giovanni',       time: 'Export Inventory Control', grupo: 'verde' },
         { nome: 'João V Pereira', time: 'Export Inventory Control', grupo: 'verde' },
-        { nome: 'Thamirys',       time: 'Export Inventory Control', grupo: 'verde' },
 
         // Grupo Amarelo
         { nome: 'Adriel',         time: 'Export Inventory Control', grupo: 'amarelo' },
