@@ -47,7 +47,7 @@ const CONFIG = {
         { nome: 'Thiago A',       time: 'Export Inventory Control', grupo: 'amarelo' },
         
         // Fixos (não entram no rodízio)
-        { nome: 'Kathleen Vieira',time: 'Export Inventory Control', grupo: 'fixo' },
+        { nome: 'Kathleen Vieira',time: 'Export Inventory Control', grupo: 'verde' },
         { nome: 'Luana',          time: 'Export Inventory Control', grupo: 'fixo' },
         { nome: 'Sabrina',        time: 'Export Inventory Control', grupo: 'fixo' }
     ]
