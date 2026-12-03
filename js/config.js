@@ -14,7 +14,7 @@
 const CONFIG = {
 
     /* Nome exibido no rodapé. */
-    organizacao: 'Export Inventory Control',
+    organizacao: 'Export Inventory Control', 'Ticket',
 
     /* Regra do rodízio. Só altere se a regra da área mudar:
        a partir de "inicio", 3 dias úteis do grupo Verde e 3 do Amarelo, repetindo. */
