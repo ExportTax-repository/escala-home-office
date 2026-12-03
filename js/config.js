@@ -28,7 +28,7 @@ const CONFIG = {
     anosAFrente: 2,
 
     times: [
-        'Export Inventory Control'
+        'Export Inventory Control','Ticket',
     ],
 
     pessoas: [
