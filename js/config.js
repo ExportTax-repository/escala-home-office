@@ -28,10 +28,13 @@ const CONFIG = {
     anosAFrente: 2,
 
     times: [
-        'Export Inventory Control','Ticket',
+        'Export Inventory Control',
+        'Ticket'
     ],
 
     pessoas: [
+        /* ---------- Export Inventory Control ---------- */
+
         // Grupo Verde
         { nome: 'Geraldo',        time: 'Export Inventory Control', grupo: 'verde' },
         { nome: 'Giovanna',       time: 'Export Inventory Control', grupo: 'verde' },
@@ -45,10 +48,23 @@ const CONFIG = {
         { nome: 'Hanna',          time: 'Export Inventory Control', grupo: 'amarelo' },
         { nome: 'Thaina Bispo',   time: 'Export Inventory Control', grupo: 'amarelo' },
         { nome: 'Thiago A',       time: 'Export Inventory Control', grupo: 'amarelo' },
-        
+
         // Fixos (não entram no rodízio)
-        { nome: 'Kathleen Vieira',time: 'Export Inventory Control', grupo: 'verde' },
+        { nome: 'Kathleen Vieira',time: 'Export Inventory Control', grupo: 'verde' },   // ATENÇÃO: está como "verde", não "fixo"
         { nome: 'Luana',          time: 'Export Inventory Control', grupo: 'fixo' },
-        { nome: 'Sabrina',        time: 'Export Inventory Control', grupo: 'fixo' }
+        { nome: 'Sabrina',        time: 'Export Inventory Control', grupo: 'fixo' },
+
+        /* ---------- Ticket ---------- */
+
+        // Grupo Verde
+        { nome: 'Adelia',         time: 'Ticket', grupo: 'verde' },
+        { nome: 'Isadora',        time: 'Ticket', grupo: 'verde' },
+        { nome: 'Pamela',         time: 'Ticket', grupo: 'verde' },
+        { nome: 'Iandara',        time: 'Ticket', grupo: 'verde' },
+
+        // Grupo Amarelo
+        { nome: 'Thalia',         time: 'Ticket', grupo: 'amarelo' },
+        { nome: 'Kaique',         time: 'Ticket', grupo: 'amarelo' },
+        { nome: 'Jean',           time: 'Ticket', grupo: 'amarelo' }
     ]
 };
