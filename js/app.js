@@ -10,10 +10,14 @@
     const G = Escala.GRUPOS;
     const $ = id => document.getElementById(id);
 
-    const tela = { team: 'all', year: null, month: null, focusId: null };
+    const CHAVE_TIME = 'escala-home-office:time';
+    const lerTimeSalvo = () => { try { return localStorage.getItem(CHAVE_TIME) || ''; } catch { return ''; } };
+    const salvarTime = v => { try { v ? localStorage.setItem(CHAVE_TIME, v) : localStorage.removeItem(CHAVE_TIME); } catch { /* sem storage */ } };
+
+    const tela = { team: lerTimeSalvo(), year: null, month: null, focusId: null };
 
     /* ---------- Consultas ---------- */
-    const doFiltro = p => tela.team === 'all' || p.team === tela.team;
+    const doFiltro = p => !!tela.team && p.team === tela.team;
     const porNome = (a, b) => String(a.name).localeCompare(String(b.name), 'pt-BR');
     const doGrupo = g => Dados.pessoas.filter(p => p.color === g && doFiltro(p)).sort(porNome);
     const pessoaEmFoco = () => Dados.pessoas.find(p => p.id === tela.focusId) || null;
@@ -30,10 +34,10 @@
 
     function renderFiltros() {
         const times = Dados.times;
-        if (tela.team !== 'all' && !times.includes(tela.team)) tela.team = 'all';
+        if (tela.team && !times.includes(tela.team)) { tela.team = ''; salvarTime(''); }
 
         const fTime = $('filterTeam');
-        fTime.replaceChildren(el('option', { value: 'all', text: 'Todos os times' }), ...times.map(t => el('option', { value: t, text: t })));
+        fTime.replaceChildren(el('option', { value: '', text: 'Selecione uma equipe', disabled: true }), ...times.map(t => el('option', { value: t, text: t })));
         fTime.value = tela.team;
 
         const fAno = $('yearSelect');
@@ -46,7 +50,7 @@
         if (document.activeElement !== busca) busca.value = foco ? foco.name : '';
         $('personSearchClear').hidden = !foco;
 
-        $('pageTitle').textContent = tela.team === 'all' ? 'Quem está em home office' : 'Home office · ' + tela.team;
+        $('pageTitle').textContent = !tela.team ? 'Quem está em home office' : 'Home office · ' + tela.team;
     }
 
     function renderFixos() {
@@ -135,7 +139,10 @@
         $('calTitle').textContent = tela.month === 'all' ? 'Escala de ' + tela.year : Escala.MESES[tela.month] + ' de ' + tela.year;
 
         if (!Dados.pessoas.filter(doFiltro).some(p => p.color !== 'branco')) {
-            area.append(el('div', { class: 'empty-state' }, [
+            area.append(el('div', { class: 'empty-state' }, !tela.team ? [
+                el('strong', { text: 'Selecione uma equipe' }),
+                'Escolha um time no filtro acima para ver a escala.'
+            ] : [
                 el('strong', { text: 'Nenhuma pessoa no rodízio' }),
                 'Não há pessoas nos grupos Verde ou Amarelo neste filtro.'
             ]));
@@ -195,7 +202,7 @@
     }
 
     function ligarEventos() {
-        $('filterTeam').addEventListener('change', e => { tela.team = e.target.value; renderTudo(); });
+        $('filterTeam').addEventListener('change', e => { tela.team = e.target.value; salvarTime(tela.team); tela.focusId = null; renderTudo(); });
         $('yearSelect').addEventListener('change', e => {
             tela.year = parseInt(e.target.value, 10);
             const t = Escala.hoje();
