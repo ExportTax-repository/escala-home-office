@@ -57,14 +57,15 @@ const CONFIG = {
         /* ---------- Ticket ---------- */
 
         // Grupo Verde
-        { nome: 'Adelia',         time: 'Ticket', grupo: 'amarelo' },
+
         { nome: 'Isadora',        time: 'Ticket', grupo: 'verde' },
         { nome: 'Pamela',         time: 'Ticket', grupo: 'verde' },
-        { nome: 'Iandara',        time: 'Ticket', grupo: 'verde' },
+        { nome: 'Jean',           time: 'Ticket', grupo: 'verde' },
 
         // Grupo Amarelo
+        { nome: 'Adelia',         time: 'Ticket', grupo: 'amarelo' },
         { nome: 'Thalia',         time: 'Ticket', grupo: 'amarelo' },
         { nome: 'Kaique',         time: 'Ticket', grupo: 'amarelo' },
-        { nome: 'Jean',           time: 'Ticket', grupo: 'amarelo' }
+        { nome: 'Iandara',        time: 'Ticket', grupo: 'amarelo' }
     ]
 };
