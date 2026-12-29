@@ -58,14 +58,20 @@ const CONFIG = {
 
         // Grupo Verde
 
-        { nome: 'Isadora',        time: 'Ticket', grupo: 'verde' },
-        { nome: 'Pamela',         time: 'Ticket', grupo: 'verde' },
-        { nome: 'Jean',           time: 'Ticket', grupo: 'verde' },
+        { nome: 'Jean',           time: 'Ticket', grupo: 'verde'  },
+        { nome: 'Thalia',         time: 'Ticket', grupo: 'verde'  },
+        { nome: 'Eduardo',         time: 'Ticket', grupo:'verde'  },
+        { nome: 'Kaique',         time: 'Ticket', grupo: 'verde'  },
+        { nome: 'Iandara',        time: 'Ticket', grupo: 'verde'  },
 
         // Grupo Amarelo
         { nome: 'Adelia',         time: 'Ticket', grupo: 'amarelo' },
-        { nome: 'Thalia',         time: 'Ticket', grupo: 'amarelo' },
-        { nome: 'Kaique',         time: 'Ticket', grupo: 'amarelo' },
-        { nome: 'Iandara',        time: 'Ticket', grupo: 'amarelo' }
+        { nome: 'Rafael',        time: 'Ticket', grupo:  'amarelo' },
+        { nome: 'Isadora',        time: 'Ticket', grupo: 'amarelo' },
+        { nome: 'Pamela',         time: 'Ticket', grupo: 'amarelo' },
+
+       // Fixos (não entram no rodízio)
+        { nome: 'Matheus',time: 'Ticket', grupo: 'fixo' },
+        { nome: 'Luanna',time: 'Ticket', grupo: 'fixo' }
     ]
 };
